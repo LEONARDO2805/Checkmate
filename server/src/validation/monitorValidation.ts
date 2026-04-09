@@ -79,7 +79,7 @@ export const createMonitorBodyValidation = z.object({
 	geoCheckLocations: z.array(z.enum(GeoContinents)).optional(),
 	geoCheckInterval: z.number().min(300000).optional(),
 	recurringNotificationEnabled: z.boolean().optional(),
-	recurringNotificationInterval: z.number().min(1000).optional(),
+	recurringNotificationInterval: z.number().min(60000).optional(),
 });
 
 export const editMonitorBodyValidation = z.object({
@@ -110,7 +110,7 @@ export const editMonitorBodyValidation = z.object({
 	geoCheckLocations: z.array(z.enum(GeoContinents)).optional(),
 	geoCheckInterval: z.number().min(300000).optional(),
 	recurringNotificationEnabled: z.boolean().optional(),
-	recurringNotificationInterval: z.number().min(1000).optional(),
+	recurringNotificationInterval: z.number().min(60000).optional(),
 });
 
 export const pauseMonitorParamValidation = z.object({
@@ -165,7 +165,7 @@ const importedMonitorSchema = z.object({
 	geoCheckLocations: z.array(z.enum(GeoContinents)).default([]),
 	geoCheckInterval: z.number().min(300000).default(300000),
 	recurringNotificationEnabled: z.boolean().default(true),
-	recurringNotificationInterval: z.number().min(1000).default(60000),
+	recurringNotificationInterval: z.number().min(60000).default(60000),
 	createdAt: z.string().optional(),
 	updatedAt: z.string().optional(),
 });

@@ -792,22 +792,25 @@ const CreateMonitorPage = () => {
 						<Controller
 							name="recurringNotificationInterval"
 							control={control}
-							render={({ field, fieldState }) => (
-								<TextField
-									{...field}
-									type="number"
-									fieldLabel={t("pages.createMonitor.form.escalationEmail.option.interval.label")}
-									onChange={(e) => {
-										const minutes = parseFloat(e.target.value);
-										field.onChange(isNaN(minutes) ? 1 : minutes * 60000);
-									}}
-									value={field.value != null ? field.value / 60000 : 1}
-									inputProps={{ min: 1, step: 1 }}
-									fullWidth
-									error={!!fieldState.error}
-									helperText={fieldState.error?.message ?? ""}
-								/>
-							)}
+							render={({ field, fieldState }) => {
+								const MS_PER_MINUTE = 60000;
+								return (
+									<TextField
+										{...field}
+										type="number"
+										fieldLabel={t("pages.createMonitor.form.escalationEmail.option.interval.label")}
+										onChange={(e) => {
+											const minutes = parseFloat(e.target.value);
+											field.onChange(isNaN(minutes) ? MS_PER_MINUTE : minutes * MS_PER_MINUTE);
+										}}
+										value={field.value != null ? field.value / MS_PER_MINUTE : 1}
+										inputProps={{ min: 1, step: 1 }}
+										fullWidth
+										error={!!fieldState.error}
+										helperText={fieldState.error?.message ?? ""}
+									/>
+								);
+							}}
 						/>
 					</Stack>
 				}
