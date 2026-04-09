@@ -351,6 +351,14 @@ const MonitorSchema = new Schema<MonitorDocument>(
 			type: Number,
 			default: 300000,
 		},
+		recurringNotificationEnabled: {
+			type: Boolean,
+			default: true,
+		},
+		recurringNotificationInterval: {
+			type: Number,
+			default: 60000,
+		},
 		recentChecks: {
 			type: [checkSnapshotSchema],
 			default: [],

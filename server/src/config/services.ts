@@ -20,6 +20,7 @@ import {
 	InviteService,
 	MaintenanceWindowService,
 	IncidentService,
+	RecurringNotificationService,
 	// Notification providers
 	WebhookProvider,
 	SlackProvider,
@@ -46,6 +47,7 @@ import {
 	IIncidentService,
 	INotificationMessageBuilder,
 	ISettingsService,
+	IRecurringNotificationService,
 	EnvConfig,
 } from "@/service/index.js";
 
@@ -131,6 +133,7 @@ export type InitializedServices = {
 	notificationsService: INotificationsService;
 	statusPageService: IStatusPageService;
 	notificationMessageBuilder: INotificationMessageBuilder;
+	recurringNotificationService: IRecurringNotificationService;
 
 	// Repositories
 	monitorsRepository: IMonitorsRepository;
@@ -246,6 +249,8 @@ export const initializeServices = async ({
 		notificationMessageBuilder
 	);
 
+	const recurringNotificationService = new RecurringNotificationService(incidentsRepository, usersRepository, emailService, logger);
+
 	const superSimpleQueueHelper = new SuperSimpleQueueHelper(
 		logger,
 		networkService,
@@ -262,7 +267,8 @@ export const initializeServices = async ({
 		checksRepository,
 		incidentsRepository,
 		geoChecksService,
-		geoChecksRepository
+		geoChecksRepository,
+		recurringNotificationService
 	);
 
 	const superSimpleQueue = await SuperSimpleQueue.create(logger, superSimpleQueueHelper, monitorsRepository);
@@ -328,6 +334,7 @@ export const initializeServices = async ({
 		notificationsService,
 		statusPageService,
 		notificationMessageBuilder,
+		recurringNotificationService,
 
 		// Repositories
 		monitorsRepository,

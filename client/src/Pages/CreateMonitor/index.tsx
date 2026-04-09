@@ -765,6 +765,57 @@ const CreateMonitorPage = () => {
 				}
 			/>
 
+			<ConfigBox
+				title={t("pages.createMonitor.form.escalationEmail.title")}
+				subtitle={t("pages.createMonitor.form.escalationEmail.description")}
+				rightContent={
+					<Stack spacing={theme.spacing(LAYOUT.MD)}>
+						<Controller
+							name="recurringNotificationEnabled"
+							control={control}
+							render={({ field }) => (
+								<Stack
+									direction="row"
+									alignItems="center"
+									spacing={theme.spacing(SPACING.LG)}
+								>
+									<Switch
+										checked={field.value ?? true}
+										onChange={(e) => field.onChange(e.target.checked)}
+									/>
+									<Typography>
+										{t("pages.createMonitor.form.escalationEmail.option.enabled.label")}
+									</Typography>
+								</Stack>
+							)}
+						/>
+						<Controller
+							name="recurringNotificationInterval"
+							control={control}
+							render={({ field, fieldState }) => {
+								const MS_PER_MINUTE = 60000;
+								return (
+									<TextField
+										{...field}
+										type="number"
+										fieldLabel={t("pages.createMonitor.form.escalationEmail.option.interval.label")}
+										onChange={(e) => {
+											const minutes = parseFloat(e.target.value);
+											field.onChange(isNaN(minutes) ? MS_PER_MINUTE : minutes * MS_PER_MINUTE);
+										}}
+										value={field.value != null ? field.value / MS_PER_MINUTE : 1}
+										inputProps={{ min: 1, step: 1 }}
+										fullWidth
+										error={!!fieldState.error}
+										helperText={fieldState.error?.message ?? ""}
+									/>
+								);
+							}}
+						/>
+					</Stack>
+				}
+			/>
+
 			{(watchedType === "http" ||
 				watchedType === "grpc" ||
 				watchedType === "websocket") && (
