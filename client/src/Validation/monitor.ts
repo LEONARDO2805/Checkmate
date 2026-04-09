@@ -27,6 +27,11 @@ const baseSchema = z.object({
 		.number()
 		.min(300000, "Interval must be at least 5 minutes")
 		.optional(),
+	recurringNotificationEnabled: z.boolean().optional(),
+	recurringNotificationInterval: z
+		.number()
+		.min(60000, "Escalation interval must be at least 1 minute")
+		.optional(),
 });
 
 // HTTP monitor schema

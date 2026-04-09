@@ -17,6 +17,8 @@ const getBaseDefaults = (data?: Monitor | null) => ({
 	geoCheckEnabled: data?.geoCheckEnabled ?? false,
 	geoCheckLocations: data?.geoCheckLocations || [],
 	geoCheckInterval: data?.geoCheckInterval || 300000,
+	recurringNotificationEnabled: data?.recurringNotificationEnabled ?? true,
+	recurringNotificationInterval: data?.recurringNotificationInterval ?? 60000,
 });
 
 export const useMonitorForm = ({
